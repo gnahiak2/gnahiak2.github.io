@@ -3,139 +3,220 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Kaihang — Singaporean developer, hardware tinkerer, and Hack Club member.">
-    <meta name="theme-color" content="#151210">
+    <meta name="description" content="I make software and hardware.">
+    <meta name="theme-color" content="#161616">
+    <meta property="og:title" content="Kaihang">
+    <meta property="og:description" content="I make software and hardware.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://gnahiak2.dev/assets/share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <title>Kaihang</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161616'/%3E%3Cpath d='M12 26V10l12 8c5-2 11-2 16 0l12-8v16c4 5 5 10 5 15 0 13-10 19-25 19S7 54 7 41c0-5 1-10 5-15Z' fill='%235bcefa'/%3E%3Ccircle cx='24' cy='38' r='3' fill='%23161616'/%3E%3Ccircle cx='40' cy='38' r='3' fill='%23161616'/%3E%3Cpath d='M29 46h6l-3 4Zm3 4v4m0 0c-3 3-7 1-7 0m7 0c3 3 7 1 7 0' fill='none' stroke='%23161616' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <script>
+        try {
+            if (localStorage.getItem("kaihang.theme.v2") === "light") {
+                document.documentElement.dataset.theme = "light";
+                document.querySelector('meta[name="theme-color"]').setAttribute("content", "#ffffff");
+            }
+        } catch (e) {}
+    </script>
+    <link rel="preload" href="assets/fonts/national-park-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="home.css">
     <link rel="stylesheet" href="chat.css">
 </head>
 <body>
 
-    <a class="hc-flag" href="https://hackclub.com/" target="_blank" rel="noopener noreferrer" aria-label="Hack Club">
-        <img src="https://assets.hackclub.com/flag-orpheus-top.svg" alt="Hack Club">
-    </a>
+    <a class="skip-link" href="#main">Skip to main content</a>
 
-    <div class="background" aria-hidden="true"></div>
-
-    <header class="nav">
-        <a href="#" class="logo" aria-label="Kaihang home">kaihang<span>.</span></a>
-        <nav aria-label="Main navigation">
-            <a href="#projects">Projects</a>
-            <a href="games/">Games</a>
-            <a href="webui/">WebUI</a>
-            <a href="#about">About</a>
-            <a href="#stack">Stack</a>
-            <a href="#contact">Contact</a>
+    <header class="site-header">
+        <a class="site-name" href="./">kaihang</a>
+        <nav aria-label="Main">
+            <a href="#projects">projects</a>
+            <a href="#about">about</a>
+            <a href="#contact">contact</a>
         </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button" hidden>Light theme</button>
+        <a class="hc-flag" href="https://hackclub.com/" target="_blank" rel="noopener noreferrer" aria-label="Hack Club">
+            <img src="https://assets.hackclub.com/flag-orpheus-top.svg" alt="Hack Club" width="130" height="70">
+        </a>
     </header>
 
-    <main>
+    <main id="main">
 
-        <section class="hero">
-            <div class="status-row">
-                <div class="status">
-                    <span class="status-dot" aria-hidden="true"></span>
-                    building things in SG 🇸🇬
-                </div>
-            </div>
-
-            <h1>Kaihang<span>.</span></h1>
-
-            <p class="subtitle">
-                Singaporean developer &amp; hardware tinkerer. Most things
-                I build start as <strong>"eh, can or not?"</strong> and
-                somehow become a working prototype.
-            </p>
-
-            <div class="buttons">
-                <a href="#projects" class="button primary">See what I've built</a>
-                <a href="https://github.com/gnahiak2" target="_blank" rel="noopener noreferrer" class="button secondary">GitHub ↗</a>
-            </div>
+        <section class="hero" aria-labelledby="top">
+            <h1 id="top">Kaihang</h1>
+            <p class="hero-line">I make software and hardware :3 <span class="pronouns">she/they</span></p>
         </section>
 
-        <section id="projects" class="section">
-            <div class="section-header">
-                <div>
-                    <span class="section-no">01 · Projects</span>
-                    <h2>Things I've shipped</h2>
-                </div>
-                <a href="https://github.com/gnahiak2" target="_blank" rel="noopener noreferrer" class="view-all">View GitHub →</a>
+        <div class="pad" id="pad">
+            <div class="pad-stage" id="pad-stage">
+                <img class="still still-dark" src="assets/pad/still-dark.webp" width="1600" height="800" alt="getou_, a 12-key macropad, in 3D" decoding="async" fetchpriority="high">
+                <img class="still still-light" src="assets/pad/still-light.webp" width="1600" height="800" alt="getou_, a 12-key macropad, in 3D" decoding="async" loading="lazy">
+                <div class="pad-live" id="pad-live"></div>
+            </div>
+            <p class="pad-caption" id="pad-caption" data-default="I made this. Drag to spin it. Every key is a link.">I made this. Drag to spin it. Every key is a link.</p>
+            <nav class="pad-links" id="pad-links" aria-label="getou_ keys">
+                <ul>
+                    <li><a href="#slack-claude-bot">Claude bot</a></li>
+                    <li><a href="#nibble-border-control">Border control</a></li>
+                    <li><a href="#kaihang-dont">kaihang dont</a></li>
+                    <li><a href="#carbon-city">Carbon city</a></li>
+                    <li><a href="#getou">getou_</a></li>
+                    <li><a href="#token-metrics">Token metrics</a></li>
+                    <li><a href="#lifesim">Lifesim</a></li>
+                    <li><a href="https://hackclub.com/" target="_blank" rel="noopener noreferrer">Hack Club</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Say hi</a></li>
+                    <li><a href="https://github.com/gnahiak2" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                    <li><a href="mailto:hello@gnahiak2.dev">Email</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <section id="projects" class="projects" aria-labelledby="projects-h">
+            <h2 id="projects-h" class="visually-hidden">Projects</h2>
+
+            <div class="bots" id="bots">
+                <h3 class="bots-title">Slack bots</h3>
+
+                <article class="bot" id="slack-claude-bot">
+                    <div class="bot-text">
+                        <h4><a href="https://github.com/gnahiak2/slack-claude-bot" target="_blank" rel="noopener noreferrer">slack-claude-bot</a></h4>
+                        <p>Runs Claude in Slack with each person&rsquo;s own credentials, and asks before it acts.</p>
+                    </div>
+                    <figure class="chat">
+                        <div class="thread">
+                            <div class="msg"><span class="avatar" aria-hidden="true">c</span><div>
+                                <p class="who">slack-claude-bot</p>
+                                <p class="strong">Post this message?</p>
+                                <p>Nothing is sent until they approve.</p>
+                                <p class="small">Approving expires after 5 minutes, and works once.</p>
+                                <p class="btnrow"><span class="fake-btn primary">Approve</span><span class="fake-btn">Cancel</span></p>
+                            </div></div>
+                            <div class="msg"><span class="avatar" aria-hidden="true">c</span><div>
+                                <p class="who">slack-claude-bot</p>
+                                <p>Approved.</p>
+                            </div></div>
+                        </div>
+                    </figure>
+                </article>
+
+                <article class="bot" id="nibble-border-control">
+                    <div class="bot-text">
+                        <h4><a href="https://github.com/gnahiak2/nibble-border-control" target="_blank" rel="noopener noreferrer">nibble-border-control</a></h4>
+                        <p>Guards my channel with an entry form.</p>
+                    </div>
+                    <figure class="chat">
+                        <div class="thread">
+                            <div class="msg"><span class="avatar" aria-hidden="true">n</span><div>
+                                <p class="who">nibble-border-control</p>
+                                <p>Welcome to the border, <span class="mention">@you</span>.</p>
+                                <p>Before you go any further, fill in the entry form. It takes a minute.</p>
+                                <p class="btnrow"><span class="fake-btn primary">Fill in entry form</span></p>
+                                <div class="form-pic">
+                                    <ul class="f-qs">
+                                    <li>What should we call you?</li>
+                                    <li>How did you find this place / who sent you?</li>
+                                    <li>Why do you want in?</li>
+                                    </ul>
+                                    <p class="f-check"><span class="f-box" aria-hidden="true"></span>I promise <span class="visually-hidden">(ticked)</span></p>
+                                </div>
+                            </div></div>
+                            <div class="msg"><span class="avatar" aria-hidden="true">n</span><div>
+                                <p class="who">nibble-border-control</p>
+                                <p><span class="mention">@you</span> has cleared the border. Say hi.</p>
+                            </div></div>
+                        </div>
+                    </figure>
+                </article>
+
+                <article class="bot" id="kaihang-dont">
+                    <div class="bot-text">
+                        <h4><a href="https://github.com/gnahiak2/kaihang-dont" target="_blank" rel="noopener noreferrer">kaihang-dont</a></h4>
+                        <p>Replies whenever someone says &ldquo;singapore&rdquo;.</p>
+                    </div>
+                    <figure class="chat">
+                        <div class="thread">
+                            <div class="msg"><span class="avatar person" aria-hidden="true">s</span><div><p class="who">someone</p><p>thinking of a trip to singapore</p></div></div>
+                            <div class="msg"><span class="avatar" aria-hidden="true">k</span><div><p class="who">kaihang-dont</p><p>kaihang dont</p></div></div>
+                        </div>
+                    </figure>
+                </article>
+                <p class="bots-note">Recreated from the bots&rsquo; own messages.</p>
             </div>
 
-            <div id="projects-grid" class="projects-grid" aria-live="polite">
-                <div class="loading">
-                    <div class="loader" aria-hidden="true"></div>
-                    Pulling repos from GitHub…
+
+            <article class="carbon" id="carbon-city">
+                <div class="carbon-head">
+                    <h3><a href="https://github.com/gnahiak2/carbon-city" target="_blank" rel="noopener noreferrer">carbon-city</a></h3>
+                    <p class="carbon-sentence">A 3D city builder about energy use and global warming.</p>
+                    <p class="links"><a href="https://github.com/gnahiak2/carbon-city" target="_blank" rel="noopener noreferrer">Source</a> <a href="https://drive.google.com/file/d/1vY3an_2SgxiR-yqRD1140w4SOSXNLob1/view?usp=sharing" target="_blank" rel="noopener noreferrer">Demo video</a></p>
                 </div>
+                <img class="shot" src="assets/projects/carbon-city.webp" width="2000" height="1250" alt="carbon-city: a developed 3D city with the game&rsquo;s interface, running in the browser" loading="lazy" decoding="async">
+            </article>
+
+            <div class="terms">
+                <article class="term-block" id="token-metrics">
+                    <h3><a href="https://github.com/gnahiak2/token-metrics" target="_blank" rel="noopener noreferrer">token-metrics</a></h3>
+                    <p>Shows token speed live in Command Code (<a href="https://www.npmjs.com/package/token-metrics" target="_blank" rel="noopener noreferrer">npm</a>).</p>
+                    <figure>
+<pre class="term" translate="no"><code>live ~100 tok/s · ttft 400ms
+last 100 tok/s · ttft 250ms · avg 82.2 tok/s</code></pre>
+                        <figcaption>Sample numbers.</figcaption>
+                    </figure>
+                </article>
+
+                <article class="term-block" id="lifesim">
+                    <h3><a href="https://github.com/gnahiak2/lifesim" target="_blank" rel="noopener noreferrer">lifesim</a></h3>
+                    <p>A terminal game in Rust.</p>
+                    <figure>
+<pre class="term" translate="no"><code>Age: 6
+Health: 115 | Happiness: 75 | Money: 20
+You studied!
+YOu got sick oof
+Age: 7
+Health: 105 | Happiness: 70 | Money: 20
+Baiiiiii</code></pre>
+                    </figure>
+                </article>
             </div>
+
+            <article class="getou" id="getou">
+                <h3><a href="https://github.com/gnahiak2/getou_" target="_blank" rel="noopener noreferrer">getou_</a></h3>
+                <p>A 12-key macropad with custom hardware and firmware.</p>
+            </article>
         </section>
 
-        <section id="about" class="section">
-            <span class="section-no">02 · About</span>
-            <h2>I like knowing<br>how things work.</h2>
+        <div class="lower">
+            <section id="about" class="about" aria-labelledby="about-h">
+                <h2 id="about-h" class="section-title">About</h2>
+                <div class="about-body">
+                    <p>I write a lot of <strong>Rust</strong> and <strong>TypeScript</strong>, mess with <strong>ESP32s</strong> and run a home server. I live in Singapore and I&rsquo;m in <a href="https://hackclub.com/" target="_blank" rel="noopener noreferrer">Hack Club</a>. Part time catgirl :p</p>
+                </div>
+            </section>
 
-            <div class="about-text">
-                <p>
-                    I'm a Singaporean who likes taking things apart to see
-                    how they work — software, hardware, servers, networks.
-                    I write a lot of <strong>Rust</strong> and
-                    <strong>TypeScript</strong>, tinker with
-                    <strong>ESP32s</strong>, and keep a home server around
-                    for the fun of it.
+            <section id="contact" class="contact" aria-labelledby="contact-h">
+                <h2 id="contact-h" class="section-title">Say hi</h2>
+                <p class="contact-links">
+                    <a href="https://github.com/gnahiak2" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="mailto:hello@gnahiak2.dev">hello@gnahiak2.dev</a>
                 </p>
-                <p>
-                    When I'm not coding I'm probably <strong>makan-ing</strong>,
-                    lepaking at a hawker centre, or chasing the next
-                    "I wonder if I can…" idea. Built with code, kopi, and
-                    a healthy dose of kiasu.
+                <p class="more">
+                    <a href="#chat" data-chat-open hidden>Ask AI</a>
                 </p>
-            </div>
-
-            <p class="hackclub-note">
-                Proud member of <a href="https://hackclub.com/" target="_blank" rel="noopener noreferrer">Hack Club</a> —
-                a community of teenagers who build things with code and
-                curiosity. Hack Club is red, Singapore is red. Hack Club is white, Singapore is White. Coincidence?
-                I think not.
-            </p>
-        </section>
-
-        <section id="stack" class="section">
-            <span class="section-no">03 · Stack</span>
-            <h2>Tools I reach for</h2>
-
-            <div class="stack">
-                <span>Rust</span>
-                <span>TypeScript</span>
-                <span>Python</span>
-                <span>Bash</span>
-                <span>C</span>
-                <span>ESP32</span>
-                <span>Linux</span>
-                <span>Git</span>
-                <span>Docker</span>
-                <span>Nginx</span>
-                <span>Cloudflare</span>
-            </div>
-        </section>
-
-        <section id="contact" class="section">
-            <span class="section-no">04 · Contact</span>
-            <h2>Say hi, can?</h2>
-
-            <div class="contact-links">
-                <a href="https://github.com/gnahiak2" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                <a href="mailto:hello@gnahiak2.dev">Email ↗</a>
-            </div>
-        </section>
+            </section>
+        </div>
 
     </main>
 
-    <footer>
-        <span>© <span id="year"></span> Kaihang · made in Singapore 🇸🇬</span>
-        <span class="mono">no tracking · no cookies · built with kopi</span>
+    <footer class="site-footer">
+        <span>© <span id="year">2026</span> Kaihang</span>
+        <span>no tracking, no cookies, trans rights</span>
     </footer>
 
-    <script src="script.js" defer></script>
+    <script type="module" src="script.js"></script>
     <script src="ai.js" defer></script>
     <script src="chat.js" defer></script>
 </body>

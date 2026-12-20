@@ -1,103 +1,80 @@
 /*
- * kaihang.dev — homepage script.
- *
- * Pulls public repositories straight from the GitHub API and
- * renders them into the projects section. No build step, no
- * tracking, just a fetch and a little DOM work.
+ * kaihang.dev homepage script: footer year, dark/light toggle and the getou_ keyboard.
+ * Dark is the default. The choice is stored under kaihang.theme.v2.
+ * No build step, no tracking, no network requests beyond this site's own files.
  */
 
-"use strict";
+const THEME_KEY = "kaihang.theme.v2";
+const root = document.documentElement;
+const toggle = document.getElementById("theme-toggle");
+let pad = null;
 
-const USERNAME = "gnahiak2";
-const REPO_LIMIT = 12;
-const API_URL =
-    "https://api.github.com/users/" + USERNAME +
-    "/repos?sort=updated&direction=desc&per_page=" + REPO_LIMIT + "&type=owner";
+const currentTheme = () => (root.dataset.theme === "light" ? "light" : "dark");
 
-const projectsGrid = document.getElementById("projects-grid");
-const year = document.getElementById("year");
-
-function escapeHTML(value) {
-    return String(value == null ? "" : value)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
-}
-
-function createProjectHTML(repo) {
-    const name = escapeHTML(repo.name);
-    const description = escapeHTML(
-        repo.description || "No description yet. Probably doing something interesting."
-    );
-    const language = escapeHTML(repo.language || "Various");
-    const stars = Number(repo.stargazers_count) || 0;
-    const forks = Number(repo.forks_count) || 0;
-
-    return `
-        <a class="project" href="${repo.html_url}" target="_blank" rel="noopener noreferrer">
-            <div class="project-name">${name}</div>
-            <p class="project-description">${description}</p>
-            <div class="project-meta">
-                <span class="language">
-                    <span class="language-dot" aria-hidden="true"></span>
-                    ${language}
-                </span>
-                <span>★ ${stars}</span>
-                <span>${forks} forks</span>
-            </div>
-            <span class="project-arrow" aria-hidden="true">↗</span>
-        </a>
-    `;
-}
-
-function showProjectError() {
-    projectsGrid.innerHTML = `
-        <div class="loading">
-            <span>Couldn't load projects.</span>
-            <a href="https://github.com/${USERNAME}" target="_blank" rel="noopener noreferrer" style="color: var(--accent)">
-                View GitHub →
-            </a>
-        </div>
-    `;
-}
-
-async function loadProjects() {
-    try {
-        const response = await fetch(API_URL, {
-            headers: { Accept: "application/vnd.github+json" }
-        });
-
-        if (!response.ok) {
-            throw new Error("GitHub API returned " + response.status);
-        }
-
-        const repos = await response.json();
-        const projects = repos.filter((repo) => !repo.fork).slice(0, REPO_LIMIT);
-
-        if (!projects.length) {
-            throw new Error("No public repositories found.");
-        }
-
-        projectsGrid.innerHTML = projects.map(createProjectHTML).join("");
-    } catch (error) {
-        console.error("Failed to load GitHub projects:", error);
-        showProjectError();
+function applyTheme(theme) {
+    if (theme === "light") root.dataset.theme = "light";
+    else delete root.dataset.theme;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "light" ? "#ffffff" : "#161616");
+    if (toggle) toggle.textContent = theme === "light" ? "Dark theme" : "Light theme";
+    if (theme === "light") {
+        const still = document.querySelector(".still-light");
+        if (still) still.loading = "eager";
     }
+    if (pad) pad.setTheme(theme);
 }
 
-function init() {
-    year.textContent = new Date().getFullYear();
-    loadProjects();
+if (toggle) {
+    applyTheme(currentTheme());
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => {
+        const next = currentTheme() === "light" ? "dark" : "light";
+        try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* storage blocked */ }
+        applyTheme(next);
+    });
 }
 
-console.log(
-    "%cwah, you found the console. steady lah.\n" +
-    "if you're poking around, try OMNIVM:\n" +
-    "  https://gnahiak2.dev/omnivm/\n" +
-    "good luck. it's awake — and very kiasu.",
-    "color:#ef3340;font-family:monospace;"
-);
+document.getElementById("year").textContent = String(new Date().getFullYear());
 
-init();
+/* ---------- keyboard ---------- */
+const padBox = document.getElementById("pad");
+const padLive = document.getElementById("pad-live");
+const caption = document.getElementById("pad-caption");
+const links = Array.from(document.querySelectorAll("#pad-links a"));
+
+if (padBox && padLive && caption && links.length === 12) {
+    const defaultText = caption.dataset.default || caption.textContent;
+    let hoverLabel = null;
+    let focusIndex = -1;
+
+    const show = () => {
+        const text = focusIndex >= 0 ? links[focusIndex].textContent.trim() : hoverLabel || defaultText;
+        if (caption.textContent !== text) caption.textContent = text;
+    };
+
+    links.forEach((a, i) => {
+        a.addEventListener("focus", () => {
+            focusIndex = i;
+            if (pad) pad.pressKey(i);
+            show();
+        });
+        a.addEventListener("blur", () => {
+            if (focusIndex === i) focusIndex = -1;
+            if (pad) pad.pressKey(null);
+            show();
+        });
+    });
+
+    import("./assets/pad/pad.js").then((mod) => {
+        const instance = mod.mountPad(padLive, {
+            keys: links.map((a) => ({ label: a.textContent.trim(), href: a.getAttribute("href") })),
+            onKey(label) { hoverLabel = label; show(); },
+            theme: currentTheme(),
+        });
+        if (!instance) return; // no WebGL: the still stays
+        pad = instance;
+        if (focusIndex >= 0) pad.pressKey(focusIndex);
+        // keep the still until the live board has drawn its first frames
+        requestAnimationFrame(() => requestAnimationFrame(() => padBox.classList.add("live")));
+    }).catch(() => { /* keep the still */ });
+}

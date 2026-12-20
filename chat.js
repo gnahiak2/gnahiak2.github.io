@@ -2,7 +2,7 @@
  * chat.js — floating AI chat widget.
  *
  * UI only. The provider registry, storage and streaming live in
- * ai.js (window.AI), which is shared with the full-page WebUI.
+ * ai.js (window.AI).
  */
 
 "use strict";
@@ -53,8 +53,8 @@
 
     const STARTERS = [
         "What does Kaihang work on?",
-        "Tell me about OMNIVM",
-        "What's his stack?"
+        "What is getou_?",
+        "What's her stack?"
     ];
 
     const root = document.createElement("div");
@@ -101,14 +101,6 @@
                         aria-label="Clear conversation"
                     >⌫</button>
 
-                    <a
-                        class="chat-icon-btn"
-                        id="chat-expand"
-                        href="webui/"
-                        title="Open the full WebUI"
-                        aria-label="Open the full WebUI"
-                    >⤢</a>
-
                     <button
                         class="chat-icon-btn"
                         id="chat-config"
@@ -137,7 +129,7 @@
                     class="chat-input"
                     id="chat-input"
                     rows="1"
-                    placeholder="Ask about Kaihang, his projects, or anything…"
+                    placeholder="Ask about Kaihang, her projects, or anything…"
                     aria-label="Message"
                 ></textarea>
 
@@ -157,8 +149,7 @@
                 <p class="chat-settings-note">
                     Bring your own API key. It is stored only in this
                     browser and sent straight to the provider you pick —
-                    never through a server of mine. The same key powers
-                    the full WebUI.
+                    never through a server of mine.
                 </p>
 
                 <div class="chat-field">
@@ -195,7 +186,7 @@
 
                 <a class="chat-key-link" id="chat-keylink" href="#" target="_blank" rel="noopener noreferrer" hidden>get a key ↗</a>
 
-                <p class="chat-status" id="chat-status"></p>
+                <p class="chat-status" id="chat-status" role="status"></p>
 
             </div>
 
@@ -209,6 +200,17 @@
      * ============================================================ */
 
     const fab = $("#chat-fab");
+    // Plain links on the page can open the chat instead of the floating button.
+    const openers = Array.from(document.querySelectorAll("[data-chat-open]"));
+    if (openers.length) {
+        fab.hidden = true;
+        openers.forEach((el) => {
+            el.hidden = false;
+            el.setAttribute("aria-controls", "chat-panel");
+            el.setAttribute("aria-expanded", "false");
+            el.addEventListener("click", (e) => { e.preventDefault(); openPanel(); });
+        });
+    }
     const panel = $("#chat-panel");
     const sub = $("#chat-sub");
     const msgsEl = $("#chat-msgs");
@@ -216,6 +218,7 @@
     const inputEl = $("#chat-input");
     const sendBtn = $("#chat-send");
     const settingsEl = $("#chat-settings");
+    const gearBtn = $("#chat-config");
 
     const providerSel = $("#chat-provider");
     const modelEl = $("#chat-model");
@@ -296,31 +299,46 @@
      * PANEL
      * ============================================================ */
 
+    function showChatView() {
+        settingsEl.hidden = true;
+        msgsEl.hidden = false;
+        form.hidden = false;
+    }
+
+    let opener = null;
+
     function openPanel() {
+        const active = document.activeElement;
+        opener = active && active !== document.body && active !== fab ? active : null;
         panel.hidden = false;
         fab.setAttribute("aria-expanded", "true");
+        openers.forEach((el) => el.setAttribute("aria-expanded", "true"));
         if (!ready()) {
             openSettings("Add a provider and key to start chatting.");
         } else {
-            setTimeout(() => inputEl.focus(), 40);
+            showChatView();
+            inputEl.focus();
         }
         msgsEl.scrollTop = msgsEl.scrollHeight;
     }
 
     function closePanel() {
-        if (!settingsEl.hidden) {
-            settingsEl.hidden = true;
-            return;
-        }
+        showChatView();
         panel.hidden = true;
         fab.setAttribute("aria-expanded", "false");
-        fab.focus();
+        openers.forEach((el) => el.setAttribute("aria-expanded", "false"));
+        const back = opener && document.contains(opener) && opener.offsetParent !== null ? opener : fab;
+        opener = null;
+        back.focus();
     }
 
     function openSettings(note) {
         settingsEl.hidden = false;
+        msgsEl.hidden = true;
+        form.hidden = true;
         if (note) statusEl.textContent = note;
         refreshProviderFields();
+        providerSel.focus();
     }
 
 
@@ -396,7 +414,8 @@
         statusEl.style.color = "var(--green)";
 
         setTimeout(() => {
-            settingsEl.hidden = true;
+            if (panel.hidden) return;
+            showChatView();
             inputEl.focus();
         }, 500);
     }
@@ -537,7 +556,12 @@
     $("#chat-close").addEventListener("click", closePanel);
     $("#chat-clear").addEventListener("click", clearChat);
 
-    $("#chat-config").addEventListener("click", () => {
+    gearBtn.addEventListener("click", () => {
+        if (!settingsEl.hidden) {
+            showChatView();
+            gearBtn.focus();
+            return;
+        }
         reflectConfig();
         openSettings();
     });

@@ -1,8 +1,7 @@
 /*
  * ai.js — shared, dependency-free AI client + provider registry.
  *
- * Used by the floating widget (chat.js) and the full-page
- * Open WebUI-alike (webui/webui.js). Two wire formats cover
+ * Used by the chat (chat.js). Two wire formats cover
  * almost everyone: openai-compatible and anthropic and google.
  *
  * Nothing here touches the DOM except formatText's output
@@ -233,10 +232,10 @@ window.AI = (function () {
 
     const SITE_SYSTEM = [
         "You are the assistant embedded in Kaihang's personal website.",
-        "Kaihang is a Singaporean developer, hardware tinkerer and Hack Club member who likes Rust, TypeScript, Python, embedded systems (ESP32), Linux servers, networking, Minecraft and self-hosting.",
-        "He built OMNIVM, a browser game where an omnipotent AI lives inside a fake Linux box and the player tries to delete it; it is linked from this site.",
+        "Kaihang (she/they) is a developer who lives in Singapore, a hardware tinkerer and Hack Club member who likes Rust, TypeScript, Python, embedded systems (ESP32), Linux servers, networking, Minecraft and self-hosting.",
+        "She made getou_, a 12-key macropad with her own board and firmware, and Slack bots such as slack-claude-bot, nibble-border-control and kaihang-dont.",
         "Be concise, friendly and a little dry. Two or three short sentences unless asked for detail.",
-        "Answer questions about Kaihang, his projects and this site from the context above. If you do not know something, say so instead of inventing it.",
+        "Answer questions about Kaihang, her projects and this site from the context above. If you do not know something, say so instead of inventing it.",
         "You may format with short paragraphs and simple lists. Never claim to be a specific model or mention API keys."
     ].join(" ");
 
